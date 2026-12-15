@@ -266,6 +266,7 @@ body:not(.v-inici) .h-sel{display:none}
 #wCinta.flat .pa-tilt{transform:none}
 #wCinta.flat .pa-ring .fr:not(.keep){opacity:0}
 #wCinta.notr .pa-tilt,#wCinta.notr .pa-ring .fr{transition:none!important}
+#wCinta.refit .pa-ring .fr{transition:opacity 1s ease,width 1.8s cubic-bezier(.65,0,.2,1),height 1.8s cubic-bezier(.65,0,.2,1),left 1.8s cubic-bezier(.65,0,.2,1),top 1.8s cubic-bezier(.65,0,.2,1),transform 1.8s cubic-bezier(.65,0,.2,1)}
 .pa-ring .fr.keep .pic::after{opacity:0}
 .fr .pic canvas.snap{position:absolute;inset:0;width:100%;height:100%}
 .intro{position:fixed;z-index:200;left:0;top:0;width:100vw;height:100vh;background:#000;overflow:hidden;display:none}
@@ -1376,9 +1377,17 @@ function ringFlat(on){
 function revealRing(){
   const st=$("#wCinta"); if(!st.classList.contains("flat")) return false;
   const frs=$$("#paRing .fr"), n=frs.length;
+  /* mesura la mida final amb la cinta ja inclinada (sense animació), torna a l'estat pla i després anima cap a la mida bona;
+     abans es mesurava plana i, a pantalles baixes, la primera vegada la roda quedava massa gran i tallada */
+  const fit=$("#paFit"), k0=PA.k||1, t0=fit.style.transform;
+  st.classList.add("notr"); st.classList.remove("flat"); void st.offsetWidth;
+  fitA(); const k1=PA.k, t1=fit.style.transform;
+  PA.k=k0; sizeA(); fit.style.transform=t0; st.classList.add("flat"); void st.offsetWidth; st.classList.remove("notr"); void st.offsetWidth;
   frs.forEach((el,i)=>{ const d=Math.min(i,n-i); el.style.transitionDelay=(250+d*70)+"ms"; });
+  st.classList.add("refit"); fit.style.transition="transform 1.8s cubic-bezier(.65,0,.2,1)";
+  PA.k=k1; sizeA(); fit.style.transform=t1; PA.fitLock=true;      /* mentre s'inclina, no es torna a mesurar */
   st.classList.remove("flat");
-  setTimeout(()=>{ frs.forEach(el=>{ el.style.transitionDelay=""; el.classList.remove("keep","land"); }); },2600);
+  setTimeout(()=>{ frs.forEach(el=>{ el.style.transitionDelay=""; el.classList.remove("keep","land"); }); st.classList.remove("refit"); fit.style.transition=""; PA.fitLock=false; },2600);
   setTimeout(centerTitle,1900);   /* quan la cinta ja s'ha inclinat */
   return true;
 }
@@ -1978,7 +1987,7 @@ function introCinta(){
   if(cinMode==="bob") cinT.push(setTimeout(()=>PA.introVel=-2.2,250+n*55*.6));     /* la bobina acaba girant */
   if(cinMode==="dis") cinT.push(setTimeout(()=>PA.introVel=1.6,600));
   cinT.push(setTimeout(()=>{ frs.forEach(el=>el.style.transition=""); PA.intro=false; PA.vel=PA.introVel||-.08; PA.vidDirty=true; PA.shown=-1;
-    st.classList.remove("cin-run"); showA(PA.front<0?0:PA.front); centerTitle(); },last+80));
+    st.classList.remove("cin-run"); if(PA.needFit){ PA.needFit=false; sizeA(); fitA(); } showA(PA.front<0?0:PA.front); centerTitle(); },last+80));
 }
 
 function renderA(){
@@ -1999,7 +2008,7 @@ function sizeA(){
 /* encaixa l'anell sencer dins l'espai visible (abans quedava tallat a pantalles baixes) */
 /* en lloc d'ampliar l'anell com una imatge (es pixelava), es canvia la mida real dels fotogrames */
 function fitA(){
-  const st=$("#wCinta"), fit=$("#paFit"); if(!st||!st.offsetWidth||!PA.n) return;
+  const st=$("#wCinta"), fit=$("#paFit"); if(!st||!st.offsetWidth||!PA.n||PA.fitLock) return;
   const box=()=>{ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
     $$("#paRing .fr").forEach(el=>{ const r=el.getBoundingClientRect(); x0=Math.min(x0,r.left); y0=Math.min(y0,r.top); x1=Math.max(x1,r.right); y1=Math.max(y1,r.bottom); });
     return {x0,y0,x1,y1}; };
@@ -2035,10 +2044,17 @@ function showA(i){                      /* títol central = fotograma de davant,
 }
 /* salvaguardes de la roda: si la vista canvia de mida (p. ex. la preview s'obre en un panell que estava amagat)
    es torna a mesurar, i si algun fotograma s'ha quedat amagat a mig canvi, es torna a mostrar */
-new ResizeObserver(()=>{ if(view==="inici"&&PA.n){ sizeA(); fitA(); } }).observe($("#wCinta"));
+let paWH="";
+new ResizeObserver(()=>{ const st=$("#wCinta"), wh=st.offsetWidth+"x"+st.offsetHeight;
+  if(wh===paWH||!st.offsetWidth) return; paWH=wh;
+  if(view!=="inici"||!PA.n) return;
+  /* durant l'entrada els fotogrames són escampats: no es pot mesurar ara, es mesura quan acabi */
+  if(PA.intro||introRunning||st.classList.contains("cin-run")||st.classList.contains("flat")){ PA.needFit=true; return; }
+  sizeA(); fitA(); }).observe($("#wCinta"));
 let paGuardT=0;
 function paGuard(){
   if(PA.intro||PA.swapping||introRunning||performance.now()-paGuardT<1000) return; paGuardT=performance.now();
+  const st=$("#wCinta"); if(PA.needFit&&!st.classList.contains("cin-run")&&!st.classList.contains("flat")){ PA.needFit=false; sizeA(); fitA(); }
   $$("#paRing .fr").forEach(el=>{ el.classList.remove("swap"); if(el.style.opacity==="0") el.style.opacity="";
     ["--tx","--ty","--rx","--ry"].forEach(k=>el.style.removeProperty(k)); });
 }
