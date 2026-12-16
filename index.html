@@ -1050,6 +1050,55 @@ body.hd-open[data-hdm="c"] .top{color:#f1efea}
 }
 @keyframes cIn{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+
+/* ================= BTS · behind the scenes (3 propostes) ================= */
+.bts{margin:clamp(40px,7vw,90px) 0 10px}
+.bts .label{margin-bottom:18px}
+.bts-it{position:relative;margin:0;cursor:zoom-in;overflow:hidden;background:#1a1916}
+.bts-it img,.bts-it video{width:100%;height:100%;object-fit:cover;display:block}
+.bts-it figcaption{position:absolute;left:8px;bottom:6px;font-size:calc(9px * var(--fs));color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);pointer-events:none}
+.bts-it.v{cursor:default}
+.bts-it.v figcaption::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#e23b2e;margin-right:6px;vertical-align:1px;animation:recPulse 1.8s ease-in-out infinite}
+/* A · DIARI: mosaic editorial que s'obre a mesura que entra */
+.bts-a{columns:3;column-gap:10px}
+@media (min-width:1700px){.bts-a{columns:4}}
+.bts-a .bts-it{break-inside:avoid;margin:0 0 10px;aspect-ratio:var(--ar);width:100%}
+.bts-a.few{columns:3}
+.bts-a .bts-it img,.bts-a .bts-it video{clip-path:inset(100% 0 0 0);transform:scale(1.08);transition:clip-path 1s cubic-bezier(.7,0,.2,1),transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.bts-a .bts-it.in img,.bts-a .bts-it.in video{clip-path:inset(0);transform:none}
+.bts-a .bts-it.in:hover img{transform:scale(1.03)}
+@media (max-width:720px){.bts-a{columns:2;column-gap:6px}.bts-a .bts-it{margin-bottom:6px}.bts-a.few{columns:1}}
+/* B · TAULA DE LLUM: còpies impreses escampades; es redrecen en passar-hi per sobre */
+.bts-b{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;padding:34px 0 44px;
+  background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--paper) 55%,#fff) 0%,transparent 72%)}
+.bts-b .bts-it{--h:clamp(170px,19vw,300px);height:var(--h);width:calc(var(--h) * var(--ar));flex:none;overflow:visible;background:none;margin:-12px -10px;z-index:var(--z);
+  transform:translate(var(--dx),var(--dy)) rotate(var(--r));transition:transform .9s cubic-bezier(.2,1.1,.3,1) var(--d,0s),opacity .5s ease var(--d,0s)}
+.bts-b .bts-it .pr{position:absolute;inset:0;background:#f6f4ef;padding:8px 8px 26px;box-shadow:0 1px 2px rgba(0,0,0,.18),0 14px 30px -14px rgba(0,0,0,.45);transition:box-shadow .4s}
+.bts-b .bts-it .pr>img,.bts-b .bts-it .pr>video{width:100%;height:100%;object-fit:cover}
+.bts-b .bts-it figcaption{left:10px;bottom:8px;color:#2a2925;text-shadow:none}
+.bts-b .bts-it.p{--h:clamp(220px,24vw,380px)}
+.bts-b .bts-it.v{--h:clamp(260px,28vw,440px)}
+.bts-b:not(.pre) .bts-it:hover{transform:translate(var(--dx),calc(var(--dy) - 10px)) rotate(0deg) scale(1.06);z-index:40;transition-delay:0s;transition-duration:.5s}
+.bts-b .bts-it:hover .pr{box-shadow:0 2px 4px rgba(0,0,0,.2),0 30px 50px -18px rgba(0,0,0,.5)}
+.bts-b.pre .bts-it{transform:translate(calc(var(--dx) * 4),calc(var(--dy) + 70px)) rotate(calc(var(--r) * 3));opacity:0}
+@media (max-width:720px){.bts-b{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:30px 24px 40px;margin:0 calc(var(--gut) * -1);scrollbar-width:none}
+  .bts-b .bts-it{--h:220px;margin:0 -6px}.bts-b .bts-it.p,.bts-b .bts-it.v{--h:260px}}
+/* C · BOBINA: el scroll vertical fa córrer un negatiu en horitzontal */
+.bts-c{position:relative}
+.bts-c .btc-sticky{position:sticky;top:0;height:calc(100svh - 110px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;margin:0 calc(var(--gut) * -1)}
+.btc-band{position:relative;background:#141210;padding:32px 0}
+.btc-band::before,.btc-band::after{content:"";position:absolute;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(236,233,226,.8) 9px 19px,transparent 19px 28px);opacity:.75}
+.btc-band::before{top:11px}.btc-band::after{bottom:11px}
+.btc-track{display:flex;gap:12px;padding:0 var(--gut);will-change:transform;width:max-content}
+.btc-track .bts-it{flex:none;height:min(52svh,560px);width:calc(min(52svh,560px) * var(--ar));background:#000}
+.btc-track .bts-it img{filter:saturate(.85) contrast(1.05);transition:filter .5s}
+.btc-track .bts-it:hover img{filter:none}
+.btc-meta{display:flex;justify-content:space-between;padding:12px var(--gut) 0;font-size:calc(10px * var(--fs))}
+.btc-meta .bar{flex:1;margin:0 16px;align-self:center;height:1px;background:var(--line);position:relative}
+.btc-meta .bar i{position:absolute;left:0;top:-1px;height:3px;background:var(--ink);width:0}
+@media (max-width:720px){.bts-c{height:auto!important}.bts-c .btc-sticky{position:static;height:auto}
+  .btc-band{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.btc-track{transform:none!important}
+  .btc-track .bts-it{height:300px;width:calc(300px * var(--ar));scroll-snap-align:center}}
 </style>
 </head>
 <body class="intro-on intro-wait">
@@ -1322,17 +1371,17 @@ const PROJECTS = [
    cover:"media/aura-poster-1.jpg",
    sheetVideo:"media/aura-loop-2.mp4", sheetPoster:"media/aura-poster-2.jpg",
    stripVideos:[["media/aura-loop-1.mp4","media/aura-poster-1.jpg"],["media/aura-loop-2.mp4","media/aura-poster-2.jpg"],["media/aura-loop-3.mp4","media/aura-poster-3.jpg"]],
-   stills:["img/aura-01.jpg","img/aura-02.jpg","img/aura-03.jpg","img/aura-04.jpg","img/aura-05.jpg","img/aura-06.jpg","img/aura-07.jpg"]},
-  {id:"otra-vereda", title:"Otra vereda", year:2026, type:"documental", roles:["Operador"], boi:"op", place:"Osca", director:"Miguel Montaña",
+   stills:["img/aura-04.jpg","img/aura-05.jpg","img/aura-03.jpg","img/aura-06.jpg","img/aura-07.jpg","img/aura-01.jpg","img/aura-02.jpg"]},
+  {id:"otra-vereda", bts:[["img/bts/otra-vereda-bts-01.jpg",1.333],["img/bts/otra-vereda-bts-02.jpg",1.333],["img/bts/otra-vereda-bts-03.jpg",1.333],["img/bts/otra-vereda-bts-04.jpg",0.75],["img/bts/otra-vereda-bts-05.jpg",1.333],["img/bts/otra-vereda-bts-06.jpg",0.75],["img/bts/otra-vereda-bts-07.jpg",1.333],["img/bts/otra-vereda-bts-08.jpg",0.75],["img/bts/otra-vereda-bts-09.jpg",0.75],["img/bts/otra-vereda-bts-10.jpg",1.501],["img/bts/otra-vereda-bts-11.jpg",1.501],["img/bts/otra-vereda-bts-12.jpg",1.333]], btsVideo:["media/otra-vereda-bts.mp4","media/otra-vereda-bts.jpg",.563], title:"Otra vereda", year:2026, type:"documental", roles:["Operador"], boi:"op", place:"Osca", director:"Miguel Montaña",
    length:{ca:"Documental · Curtmetratge",es:"Documental · Cortometraje",en:"Documentary · Short film"},
    camera:"Sony FX3 · Sony A7S III", lenses:"Sony FE 24-70 mm f/2.8 GM II", format:"4K", ratio:"16:9", mat:"#1c1a16",
    credits:[["dir","Miguel Montaña"],["dop","Ana Crusat"],["op","Boi Vidal Albert"],["prod","Gaspar"]],
    cover:null, sheetVideo:null, sheetPoster:null, stripVideos:[], stills:["img/otra-vereda-01.jpg","img/otra-vereda-02.jpg","img/otra-vereda-03.jpg","img/otra-vereda-04.jpg","img/otra-vereda-05.jpg","img/otra-vereda-06.jpg","img/otra-vereda-07.jpg","img/otra-vereda-08.jpg","img/otra-vereda-09.jpg","img/otra-vereda-10.jpg","img/otra-vereda-11.jpg","img/otra-vereda-12.jpg","img/otra-vereda-13.jpg","img/otra-vereda-14.jpg","img/otra-vereda-15.jpg"]},
-  {id:"id", title:"ID", year:2026, type:"ficcio", roles:["1AC"], boi:"1ac", place:"Barcelona", director:"Richy Justy",
+  {id:"id", bts:[["img/bts/id-bts-01.jpg",1.5],["img/bts/id-bts-02.jpg",1.5],["img/bts/id-bts-03.jpg",1.5]], title:"ID", year:2026, type:"ficcio", roles:["1AC"], boi:"1ac", place:"Barcelona", director:"Richy Justy",
    length:{ca:"Curtmetratge",es:"Cortometraje",en:"Short film"},
    camera:"Sony FX6", lenses:"Sigma T1.5 EF (14 · 24 · 35 · 50 · 85 mm)", format:"4K", ratio:"16:9", mat:"#18161a",
    credits:[["dir","Richy Justy"],["dop","Diego Orlando Salas"],["1ac","Boi Vidal Albert"],["2ac","Pia Rosina"]],
-   cover:null, sheetVideo:null, sheetPoster:null, stripVideos:[], stills:["img/id-01.jpg","img/id-02.jpg","img/id-03.jpg","img/id-04.jpg","img/id-05.jpg","img/id-06.jpg","img/id-07.jpg","img/id-08.jpg","img/id-09.jpg","img/id-10.jpg","img/id-11.jpg","img/id-12.jpg","img/id-13.jpg","img/id-14.jpg"]}
+   cover:null, sheetVideo:null, sheetPoster:null, stripVideos:[], stills:["img/id-02.jpg","img/id-01.jpg","img/id-03.jpg","img/id-04.jpg","img/id-05.jpg","img/id-06.jpg","img/id-07.jpg","img/id-08.jpg","img/id-09.jpg","img/id-10.jpg","img/id-11.jpg","img/id-12.jpg","img/id-13.jpg","img/id-14.jpg"]}
 
 ];
 const TYPE_KEYS=["ficcio","documental"], ROLES=["Operador","DOP","2AC"];
@@ -1604,6 +1653,50 @@ function applyFilters(){
 }
 
 /* ============ PROJECTE ============ */
+/* ============ BTS · behind the scenes (3 propostes; selector temporal al peu) ============
+   A · Diari: mosaic editorial; cada peça s'obre quan entra a la pantalla.
+   B · Taula de llum: còpies en paper escampades que es redrecen en passar-hi per sobre.
+   C · Bobina: un negatiu fosc que corre en horitzontal mentre fas scroll. */
+const btsMode="a";   /* versió escollida: Diari */
+const BTS={io:null,on:null,p:null,over:0};
+function btsItems(p){ const out=(p.bts||[]).map(([img,ar],i)=>({img,ar,i}));
+  if(p.btsVideo){ const [v,po,ar]=p.btsVideo; out.splice(Math.min(3,out.length),0,{v,po,ar}); }
+  return out; }
+function btsFig(x,k,extra=""){
+  const cls=x.v?"v":x.ar<1?"p":x.ar>1.45?"w":"";
+  const med=x.v?`<video src="${vsrc(x.v)}" poster="${x.po}" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="${x.img}" alt="Behind the scenes" loading="lazy" draggable="false">`;
+  const cap=`<figcaption class="mono">${x.v?"Rec":"BTS "+pad(x.i+1)}</figcaption>`;
+  const inner=btsMode==="b"?`<div class="pr">${med}${cap}</div>`:med+cap;
+  return `<figure class="bts-it ${cls}" data-k="${k}"${x.v?"":` data-i="${x.i}"`} style="--ar:${x.ar};${extra}">${inner}</figure>`; }
+function btsHTML(p){
+  const it=btsItems(p); if(!it.length) return "";
+  const n=it.length;
+  const head=`<div class="label mono"><span>[ Behind the scenes ]</span><span class="muted">${pad(n)}</span></div>`;
+  if(btsMode==="b"){ const rnd=k=>{ let x=Math.sin(k*12.9898+p.id.length*7.1)*43758.5453; return x-Math.floor(x); };
+    return `<section class="bts">${head}<div class="bts-b pre" id="btsBox">${it.map((x,k)=>btsFig(x,k,`--r:${((rnd(k)-.5)*9).toFixed(1)}deg;--dx:${((rnd(k+20)-.5)*24).toFixed(0)}px;--dy:${((rnd(k+40)-.5)*30).toFixed(0)}px;--z:${1+Math.floor(rnd(k+60)*20)};--d:${(k*.07).toFixed(2)}s`)).join("")}</div></section>`; }
+  if(btsMode==="c") return `<section class="bts">${head}<div class="bts-c" id="btsBox"><div class="btc-sticky"><div class="btc-band"><div class="btc-track" id="btcTrack">${it.map((x,k)=>btsFig(x,k)).join("")}</div></div>
+      <div class="btc-meta mono"><span>${p.title} · BTS</span><span class="bar"><i id="btcBar"></i></span><span id="btcN">01 / ${pad(n)}</span></div></div></div></section>`;
+  return `<section class="bts">${head}<div class="bts-a${n<5?" few":""}" id="btsBox">${it.map((x,k)=>btsFig(x,k)).join("")}</div></section>`;
+}
+function btsInit(p){
+  BTS.p=p; if(BTS.io){ BTS.io.disconnect(); BTS.io=null; }
+  const sc=$('[data-view="projecte"]'); if(BTS.on){ sc.removeEventListener("scroll",BTS.on); removeEventListener("resize",BTS.rs); BTS.on=null; }
+  document.body.classList.toggle("has-bts",!!(p.bts&&p.bts.length));
+  const box=$("#btsBox"); if(!box) return;
+  const imgs=(p.bts||[]).map(b=>b[0]), caps=imgs.map(()=>({h:p.title,s:"Behind the scenes"}));
+  box.addEventListener("click",e=>{ const f=e.target.closest(".bts-it[data-i]"); if(f) openLb(imgs,+f.dataset.i,caps); });
+  if(btsMode==="a"){ BTS.io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); BTS.io.unobserve(e.target); } }),{root:sc,rootMargin:"0px 0px -8% 0px"});
+    $$(".bts-it",box).forEach(f=>BTS.io.observe(f)); }
+  if(btsMode==="b"){ BTS.io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ box.classList.remove("pre"); BTS.io.disconnect(); } },{root:sc,threshold:.15}); BTS.io.observe(box); }
+  if(btsMode==="c"){ const tr=$("#btcTrack"), st=$(".btc-sticky",box), n=$$(".bts-it",tr).length;
+    const size=()=>{ if(MOB){ box.style.height=""; return; } BTS.over=Math.max(0,tr.scrollWidth-st.clientWidth); box.style.height=(st.offsetHeight+BTS.over)+"px"; };
+    BTS.on=()=>{ if(MOB) return; const r=box.getBoundingClientRect(), top=sc.getBoundingClientRect().top, q=Math.max(0,Math.min(1,(top-r.top)/Math.max(1,BTS.over)));
+      tr.style.transform=`translate3d(${(-q*BTS.over).toFixed(1)}px,0,0)`; $("#btcBar").style.width=(q*100)+"%";
+      $("#btcN").textContent=`${pad(Math.min(n,1+Math.round(q*(n-1))))} / ${pad(n)}`; };
+    BTS.rs=()=>{ size(); BTS.on(); };
+    size(); sc.addEventListener("scroll",BTS.on,{passive:true}); addEventListener("resize",BTS.rs); BTS.on(); }
+}
+
 let lbList=[], lbI=0, lbCaps=null;
 function renderProject(id){
   const i=Math.max(0,PROJECTS.findIndex(p=>p.id===id)), p=PROJECTS[i], last=i===PROJECTS.length-1, nx=PROJECTS[(i+1)%PROJECTS.length];
@@ -1624,6 +1717,7 @@ function renderProject(id){
 :""}
 
     ${pdHTML(p,stills,ar)}
+    ${btsHTML(p)}
 
     <div class="label mono"><span>[ ${t("spec.tech")} ]</span><span></span></div>
     <div class="credits mono">
@@ -1640,7 +1734,7 @@ function renderProject(id){
 
     <a class="next" href="${last?"#fotografies":"#projecte/"+nx.id}"><span class="mono muted">${last?t("sheet.nextph"):t("sheet.next")}</span><div class="big" style="margin-top:8px">${last?t("nav.photos"):nx.title} →</div></a>`;
   $('[data-view="projecte"]').scrollTop=0;
-  pdInit(p,stills);
+  pdInit(p,stills); btsInit(p);
 }
 
 
@@ -2701,7 +2795,7 @@ function route(){
   view=$(`.view[data-view="${v}"]`)?v:"inici";
   if(view==="projecte") renderProject(arg);
   $$(".view").forEach(el=>el.classList.toggle("on",el.dataset.view===view));
-  document.body.classList.toggle("v-inici",view==="inici");
+  document.body.classList.toggle("v-inici",view==="inici"); document.body.classList.toggle("v-projecte",view==="projecte");
   $$(".nav a").forEach(a=>a.classList.toggle("cur",a.hash.slice(1)===view||(view==="projecte"&&a.hash==="#treballs")));
   if(prev==="projecte"&&view!=="projecte") $$("#project video").forEach(v=>v.pause());
   if(view==="inici"){ const fresh=prev&&prev!=="inici"&&!introRunning; if(fresh&&!reduce) $("#wCinta").classList.add("cin-run");
