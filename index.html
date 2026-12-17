@@ -740,7 +740,8 @@ html[data-theme="dark"] .ab-p{background:#e9e4da}
 #wCinta::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(48% 46% at 50% 52%,var(--glow),transparent 70%),
              radial-gradient(70% 60% at 50% 120%,rgba(var(--dotrgb),.07),transparent 70%)}
-.pa-fit{position:absolute;left:0;right:0;top:4px;bottom:40px;transform-origin:50% 50%}
+.pa-fit{position:absolute;left:0;right:0;top:4px;bottom:96px;transform-origin:50% 50%}   /* franja de baix lliure per a les indicacions */
+@media (max-width:720px){.pa-fit{bottom:40px}}
 #wCinta.drag{cursor:grabbing}
 .pa-scene{position:absolute;inset:0;perspective:2000px;display:grid;place-items:center}
 .pa-tilt{transform-style:preserve-3d;transform:rotateX(-17deg) rotateZ(-9deg)}
@@ -757,6 +758,9 @@ html[data-theme="dark"] .ab-p{background:#e9e4da}
 .pa-ring .fr.front .pic::after,.pa-ring .fr.hov .pic::after{opacity:0}
 .pa-ring .fr .pic>img,.pa-ring .fr .pic>video{transition:opacity .32s ease,transform .6s var(--ease),filter .32s ease}
 .pa-ring .fr.swap .pic>img,.pa-ring .fr.swap .pic>video{opacity:0;transform:scale(1.08);filter:blur(6px)}
+/* durant la mitja volta: només opacitat (el desenfocament i l'escala en 16 fotogrames a la vegada fan anar el gir a batzegades) */
+.pa-ring.turning .fr .pic>img{transition:opacity .38s ease;filter:none!important;transform:none!important}
+.pa-ring.turning .fr .pic::after{transition:none}
 .pa-ring .fr{cursor:pointer;padding:1px;background:transparent;outline:1px solid transparent;-webkit-backface-visibility:visible;transition:opacity 1s ease}
 .pa-ring .fr .pic{background:#111;transform:translateZ(0)}
 /* "El niño de las flores" porta franges negres gravades al vídeo (3% a dalt i a baix): es retallen */
@@ -1099,6 +1103,136 @@ body.hd-open[data-hdm="c"] .top{color:#f1efea}
 @media (max-width:720px){.bts-c{height:auto!important}.bts-c .btc-sticky{position:static;height:auto}
   .btc-band{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.btc-track{transform:none!important}
   .btc-track .bts-it{height:300px;width:calc(300px * var(--ar));scroll-snap-align:center}}
+
+/* ================= HOME · indicacions de scroll (3 propostes) ================= */
+.hs{position:absolute;inset:0;pointer-events:none;z-index:3;transition:opacity .8s ease}
+.intro-on .hs,#wCinta.cin-run .hs,#wCinta.flat .hs{opacity:0}
+.hs button{pointer-events:auto}
+.hs-hint{transition:opacity .9s ease,transform .9s ease}
+.hs.done .hs-hint{opacity:0!important;transform:translateY(6px)}
+/* ratolí petit amb la roda que baixa */
+.hs-mouse{display:inline-block;width:13px;height:20px;border:1.2px solid currentColor;border-radius:7px;position:relative;vertical-align:middle;margin-right:8px}
+.hs-mouse i{position:absolute;left:50%;top:4px;width:2px;height:4px;margin-left:-1px;border-radius:1px;background:currentColor;animation:hsWheel 1.8s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes hsWheel{0%{transform:translateY(0);opacity:0}20%{opacity:1}70%{transform:translateY(7px);opacity:0}100%{opacity:0}}
+/* A · GIR */
+.hs-scroll{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);font-size:calc(10px * var(--fs));letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center}
+.hs-count{position:absolute;right:var(--gut);bottom:46px;display:flex;align-items:center;gap:10px;font-size:calc(11px * var(--fs))}
+.hs-count .hs-cur{font-weight:600}
+.hs-bar{width:clamp(60px,7vw,110px);height:1px;background:var(--line);position:relative}
+.hs-bar i{position:absolute;left:0;top:-1px;height:3px;width:calc(var(--q) * 100%);background:var(--ink);transition:width 1.2s cubic-bezier(.65,0,.2,1)}
+/* B · ÍNDEX */
+.hs-rail{position:absolute;left:var(--gut);right:var(--gut);bottom:42px;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 22px;font-size:calc(11px * var(--fs))}
+.hs-rail button{display:flex;gap:7px;align-items:baseline;padding:4px 0;opacity:.38;transition:opacity .4s}
+.hs-rail button .n{font-size:calc(9px * var(--fs))}.hs-rail button .y{font-size:calc(9px * var(--fs))}
+.hs-rail button .t{text-transform:uppercase;letter-spacing:.04em;font-weight:600;position:relative}
+.hs-rail button .t::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;background:currentColor;transition:width .7s cubic-bezier(.65,0,.2,1)}
+.hs-rail button.on{opacity:1}.hs-rail button.on .t::after{width:100%}
+.hs-rail button:hover{opacity:.75}
+.hs-line{display:inline-block;width:1px;height:22px;align-self:center;background:var(--line);position:relative;overflow:hidden;margin-left:6px}
+.hs-line i{position:absolute;left:0;top:-8px;width:1px;height:8px;background:var(--ink);animation:hsLine 1.6s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes hsLine{to{top:22px}}
+.hs.done .hs-line{opacity:0;transition:opacity .9s}
+.hs-word{font-size:calc(9px * var(--fs));letter-spacing:.14em;text-transform:uppercase;margin-left:-14px}
+/* C · FITXA */
+.hs-card{position:absolute;left:var(--gut);bottom:44px;display:flex;flex-direction:column;gap:3px;font-size:calc(10.5px * var(--fs));text-transform:uppercase;letter-spacing:.04em;max-width:280px}
+.hs-card b{font-weight:600;font-size:calc(12px * var(--fs))}
+.hs-fl.in{animation:hsIn .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+@keyframes hsIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hs-segs{position:absolute;right:var(--gut);bottom:50px;display:flex;gap:6px}
+.hs-segs button{width:clamp(26px,3vw,44px);height:14px;padding:0;position:relative;cursor:pointer}
+.hs-segs button::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line)}
+.hs-segs button i{position:absolute;left:0;top:6px;height:2px;width:0;background:var(--ink)}
+.hs-segs button.done i{width:100%}
+.hs-txt{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);font-size:calc(10px * var(--fs));letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.hs-arr{display:inline-block;animation:hsArr 1.6s ease-in-out infinite}
+@keyframes hsArr{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@media (max-width:720px){
+  .hs-scroll,.hs-txt{bottom:52px}
+  .hs-count{right:auto;left:50%;bottom:86px;transform:translateX(-50%)}
+  .hs-rail{bottom:70px;gap:2px 12px}
+  .hs-rail button{font-size:calc(9.5px * var(--fs))}.hs-rail button .n,.hs-rail button .y{display:none}
+  .hs-line{display:none}.hs-word{width:100%;text-align:center;margin:0}
+  .hs-card{top:76px;bottom:auto;left:var(--gut);right:var(--gut);max-width:none;align-items:center;text-align:center}
+  .hs-segs{right:auto;left:50%;transform:translateX(-50%);bottom:84px}
+}
+
+/* ================= TREBALLS · GRID (3 propostes) ================= */
+.wv{display:flex;gap:14px;align-items:center;font-size:calc(11px * var(--fs));text-transform:uppercase;letter-spacing:.08em;justify-self:end;align-self:end}
+.wv b{font-weight:400;color:var(--muted)}
+.wv button{opacity:.4;transition:opacity .3s}.wv button:hover{opacity:.75}
+.wv button.on{opacity:1}.wv button.on::before{content:"[ "}.wv button.on::after{content:" ]"}
+.pg{padding:22px 0 60px}
+.pg[hidden]{display:none}
+.pg-it{display:block;position:relative;color:inherit;text-decoration:none}
+.pg-pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:#111}
+.pg-pic img,.pg-pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.pg-pic video{opacity:0;transition:opacity .45s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.pg-pic video.on{opacity:1}
+.pg-it:hover .pg-pic img,.pg-it:hover .pg-pic video{transform:scale(1.035)}
+.pg-cap{display:flex;align-items:baseline;gap:14px;padding-top:10px;font-size:calc(11px * var(--fs));text-transform:uppercase;letter-spacing:.04em}
+.pg-cap .pg-n{opacity:.45;flex:none}
+.pg-cap .pg-t{font-weight:600}
+.pg-cap .pg-m{margin-left:auto;opacity:.6;white-space:nowrap}
+/* entrada: cortina de baix a dalt */
+.pg-it .pg-pic{clip-path:inset(100% 0 0 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1) var(--d,0s)}
+.pg-it.in .pg-pic{clip-path:inset(0)}
+.pg-it .pg-cap,.pg-it .pg-info{opacity:0;transform:translateY(8px);transition:opacity .7s ease calc(var(--d,0s) + .35s),transform .7s ease calc(var(--d,0s) + .35s)}
+.pg-it.in .pg-cap,.pg-it.in .pg-info{opacity:1;transform:none}
+/* A · GALERIA */
+.pg[data-g="a"]{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,4vw,60px) clamp(14px,1.6vw,24px)}
+.pg[data-g="a"] .pg-it:first-child{grid-column:1 / -1}
+.pg[data-g="a"] .pg-it:first-child .pg-pic{aspect-ratio:2.39/1}
+.pg[data-g="a"] .pg-it:first-child .pg-cap{font-size:calc(12px * var(--fs))}
+/* B · MOSAIC */
+.pg[data-g="b"]{display:grid;grid-template-columns:repeat(12,1fr);gap:0 clamp(14px,1.6vw,24px);row-gap:clamp(40px,6vw,90px)}
+.pg[data-g="b"] .pg-it{grid-column:span 7}
+.pg[data-g="b"] .pg-it:nth-child(5n+2){grid-column:9 / span 4;margin-top:clamp(60px,12vw,200px)}
+.pg[data-g="b"] .pg-it:nth-child(5n+2) .pg-pic{aspect-ratio:4/5}
+.pg[data-g="b"] .pg-it:nth-child(5n+3){grid-column:2 / span 5}
+.pg[data-g="b"] .pg-it:nth-child(5n+3) .pg-pic{aspect-ratio:4/5}
+.pg[data-g="b"] .pg-it:nth-child(5n+4){grid-column:7 / span 6;margin-top:clamp(40px,8vw,140px)}
+.pg[data-g="b"] .pg-it:nth-child(5n+5){grid-column:3 / span 8}
+.pg[data-g="b"] .pg-it:nth-child(5n+5) .pg-pic{aspect-ratio:2.39/1}
+.pg[data-g="b"] .pg-cap{flex-direction:column;gap:4px;padding-top:0;position:relative}
+.pg[data-g="b"] .pg-cap .pg-t{font-family:var(--sans,inherit);text-transform:none;letter-spacing:-.03em;font-size:clamp(28px,3.4vw,54px);line-height:.95;font-weight:600}
+.pg[data-g="b"] .pg-cap .pg-n{order:-1;margin-top:14px}
+.pg[data-g="b"] .pg-cap .pg-m{margin-left:0}
+.pg[data-g="b"] .pg-it:nth-child(even) .pg-cap{align-items:flex-end;text-align:right}
+/* C · FULLS DE CONTACTE */
+.pg[data-g="c"]{display:flex;flex-direction:column}
+.pg[data-g="c"] .pg-it{display:grid;grid-template-columns:minmax(200px,1fr) 3fr;gap:clamp(16px,2vw,34px);padding:clamp(18px,2.4vw,30px) 0;border-top:1px solid var(--line)}
+.pg[data-g="c"] .pg-it:last-child{border-bottom:1px solid var(--line)}
+.pg-info{display:flex;flex-direction:column;gap:5px;font-size:calc(11px * var(--fs));text-transform:uppercase;letter-spacing:.04em}
+.pg-info .pg-n{opacity:.45}
+.pg-info .pg-t{font-family:var(--sans,inherit);text-transform:none;letter-spacing:-.03em;font-size:clamp(24px,2.6vw,40px);line-height:1;font-weight:600;margin:2px 0 6px}
+.pg-go{margin-top:auto;padding-top:14px;opacity:0;transform:translateX(-6px);transition:opacity .35s,transform .35s}
+.pg-it:hover .pg-go{opacity:1;transform:none}
+.pg-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;align-content:start;max-width:820px;width:100%;justify-self:end}
+.pg-th{position:relative;aspect-ratio:16/9;overflow:hidden;background:#111}
+.pg-th>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s}
+.pg-th.v{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.pg-th.v .pg-pic{position:absolute;inset:0;aspect-ratio:auto;clip-path:none}
+.pg[data-g="c"] .pg-it .pg-th{clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.pg[data-g="c"] .pg-it.in .pg-th{clip-path:inset(0)}
+.pg[data-g="c"] .pg-it.in .pg-th:nth-child(2){transition-delay:.06s}.pg[data-g="c"] .pg-it.in .pg-th:nth-child(3){transition-delay:.12s}
+.pg[data-g="c"] .pg-it.in .pg-th:nth-child(4){transition-delay:.18s}.pg[data-g="c"] .pg-it.in .pg-th:nth-child(5){transition-delay:.24s}.pg[data-g="c"] .pg-it.in .pg-th:nth-child(6){transition-delay:.3s}
+.pg[data-g="c"] .pg-strip:hover .pg-th>img{filter:brightness(.7)}
+.pg[data-g="c"] .pg-strip .pg-th:hover>img{filter:none;transform:scale(1.06)}
+.pg[data-g="c"] .pg-pic{clip-path:none}
+@media (max-width:720px){
+  .wv{justify-self:start}
+  .pg[data-g="a"]{grid-template-columns:1fr}
+  .pg[data-g="b"]{grid-template-columns:1fr}.pg[data-g="b"] .pg-it{grid-column:1 / -1!important;margin-top:0!important}
+  .pg[data-g="b"] .pg-it:nth-child(even){width:78%;justify-self:end}
+  .pg[data-g="c"] .pg-it{grid-template-columns:1fr}.pg-go{opacity:1;transform:none;padding-top:4px}
+}
+
+.view[data-wh="b"] .pg{grid-column:2;grid-row:1;padding-left:clamp(18px,2.6vw,44px);border-left:1px solid var(--line)}
+.view[data-wh="b"] .wv{flex-direction:column;align-items:flex-start;gap:8px;width:100%;justify-self:auto;align-self:auto}
+.view[data-wh="b"] .wv b{width:100%;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:3px;font-weight:inherit}
+body.wv-grid .view[data-wh="b"] .head{position:sticky;top:14px}
+@media (max-width:720px){.view[data-wh="b"] .pg{padding-left:0;border-left:0}.view[data-wh="b"] .wv{flex-direction:row;align-items:center;gap:12px}.view[data-wh="b"] .wv b{width:auto;border:0;padding:0;margin:0 4px 0 0}
+  body.wv-grid .view[data-wh="b"] .head{position:static}}
 </style>
 </head>
 <body class="intro-on intro-wait">
@@ -1165,6 +1299,7 @@ body.hd-open[data-hdm="c"] .top{color:#f1efea}
             <span class="mono muted" id="paIdx"></span>
             <a class="pa-title" id="paTitle"></a>
           </div>
+          <div class="hs" id="hs"></div>
           <div class="hud mono"><span>● REC</span><span id="paTc">01:00:00:00</span><span>24 FPS · 180°</span></div>
         </div>
 
@@ -1178,10 +1313,12 @@ body.hd-open[data-hdm="c"] .top{color:#f1efea}
           <div class="filters mono" id="filters">
             <div class="fgroup" data-key="type"><b data-i18n="f.type"></b></div>
           </div>
+          <div class="wv mono" id="wv"><b id="wvLbl">Vista</b><button data-wv="cinta">Cinta</button><button data-wv="grid">Grid</button></div>
         </div>
         <div class="rule"></div>
 
         <div class="wk" id="wk" data-wk="a"></div>
+        <div class="pg" id="pg" hidden></div>
         <div class="grid mono wstage" id="grid" data-w="grid" hidden></div>
         <p class="empty mono muted" id="empty" data-i18n="work.empty"></p>
       </div>
@@ -2142,18 +2279,20 @@ const wMode="cinta";
 const matchP=p=>(filt.type==="all"||p.type===filt.type)&&(filt.role==="all"||p.roles.includes(filt.role));
 /* la roda mostra un sol projecte alhora (loops + fotogrames seus) i cada 7 s passa al següent */
 const RING_N=16, RING_SECS=7;
-const RINGP=()=>PROJECTS.filter(p=>p.stripVideos.length);   /* a la roda només hi van els projectes amb material */
+const RINGP=()=>PROJECTS.filter(p=>p.stripVideos.length||p.stills.length);   /* a la roda hi van tots els projectes amb material (loops o fotogrames) */
 function projItems(pi){
   const p=RINGP()[pi], out=[];
   p.stripVideos.forEach(([v,po],k)=>out.push({p,v,po,lab:`${t("sheet.loop")} ${pad(k+1)}`}));
-  [...new Set(p.stills)].slice(0,5).forEach((s,k)=>out.push({p,po:s,v:p.stripVideos[k%p.stripVideos.length][0],lab:`${t("still")} ${pad(k+1)}`}));
+  const nv=p.stripVideos.length;
+  [...new Set(p.stills)].slice(0,nv?5:8).forEach((s,k)=>out.push({p,po:s,v:nv?p.stripVideos[k%nv][0]:null,lab:`${t("still")} ${pad(k+1)}`}));
   /* alterna loops i fotogrames, i repeteix fins omplir la roda */
   const lo=out.filter(o=>o.lab.startsWith(t("sheet.loop"))), st=out.filter(o=>!lo.includes(o)), mix=[];
   for(let i=0;i<Math.max(lo.length,st.length);i++){ if(lo[i]) mix.push(lo[i]); if(st[i]) mix.push(st[i]); }
   return Array.from({length:RING_N},(_,i)=>mix[i%mix.length]);
 }
 function workItems(){ return RINGP().length?projItems(PA.proj||0):[]; }
-const frHTML=(it,i,extra="")=>`<div class="fr${extra}" data-i="${i}" data-id="${it.p.id}"${it.v?` data-v="${it.v}"`:""}><div class="pic"><img src="${it.po}" alt="" loading="lazy" draggable="false"></div><span class="edge"><span>BVA 500T ▸ ${pad(i+1)}</span><span>${pad((i*7)%36)}A ◂</span></span></div>`;
+const ringSrc=u=>"img/ring/"+u.split("/").pop();   /* còpies de 900 px per a la roda: es descodifiquen molt més de pressa i no fan dents en girar */
+const frHTML=(it,i,extra="")=>`<div class="fr${extra}" data-i="${i}" data-id="${it.p.id}"${it.v?` data-v="${it.v}"`:""}><div class="pic"><img src="${ringSrc(it.po)}" alt="" decoding="async" draggable="false"></div><span class="edge"><span>BVA 500T ▸ ${pad(i+1)}</span><span>${pad((i*7)%36)}A ◂</span></span></div>`;
 function vidOn(el,on){
   if(!el) return; const pic=$(".pic",el); let v=$("video",pic);
   if(on&&el.dataset.v&&!v){ v=document.createElement("video"); v.muted=true; v.loop=true; v.playsInline=true; v.setAttribute("playsinline","");
@@ -2173,19 +2312,112 @@ function renderW(){ renderA(); requestAnimationFrame(fitA); }
 /* ---------- 1 · CINTA ---------- */
 const PA={items:[],angle:0,vel:-.08,drag:false,n:0,step:0,front:-1,proj:0,swapT:0,swapping:false};
 /* canvi de projecte: els fotogrames es buiden en onada des del de davant i s'omplen amb el projecte nou */
-function swapProj(){
+function swapProj(to,fAt){
   if(PA.swapping||RINGP().length<2) return; PA.swapping=true;
-  const nx=(PA.proj+1)%RINGP().length, it=projItems(nx), frs=$$("#paRing .fr"), n=frs.length, f=Math.max(0,PA.front);
+  const nx=to!=null?to:(PA.proj+1)%RINGP().length, it=projItems(nx), frs=$$("#paRing .fr"), n=frs.length, f=fAt!=null?fAt:Math.max(0,PA.front);
   /* l'element i rep l'ítem que li toca segons la seva distància al de davant, perquè el de davant sigui el loop 1 */
   frs.forEach((el,i)=>{ const d=Math.min(modn(i-f,n),modn(f-i,n)), x=it[modn(i-f,n)];
     setTimeout(()=>{ el.classList.add("swap");
-      setTimeout(()=>{ vidOn(el,false); const im=$(".pic img",el); im.src=x.po; el.dataset.id=x.p.id; el.dataset.v=x.v;
+      setTimeout(()=>{ vidOn(el,false); const im=$(".pic img",el); im.src=ringSrc(x.po); el.dataset.id=x.p.id; if(x.v) el.dataset.v=x.v; else delete el.dataset.v;
         const show=()=>el.classList.remove("swap"); if(im.complete) setTimeout(show,30); else { im.onload=show; setTimeout(show,700); } },330);
     },d*70); });
   PA.items=frs.map((_,i)=>it[modn(i-f,n)]); PA.proj=nx;
-  setTimeout(()=>{ PA.swapping=false; PA.vidDirty=true; PA.shown=-1; showA(PA.hov>=0?PA.hov:PA.front); PA.swapT=performance.now(); },(n/2)*70+800);
-  setTimeout(()=>{ PA.shown=-1; showA(PA.hov>=0?PA.hov:PA.front); },300);
+  setTimeout(()=>{ PA.swapping=false; PA.vidDirty=true; PA.shown=-1; if(!PA.turn) showA(PA.hov>=0?PA.hov:PA.front); PA.swapT=performance.now(); },(n/2)*70+800);
+  setTimeout(()=>{ if(PA.turn) return; PA.shown=-1; showA(PA.hov>=0?PA.hov:PA.front); },300);
 }
+
+/* ============ HOME · SCROLL = MITJA VOLTA (3 propostes; selector temporal al peu) ============
+   Base comuna: fer scroll (roda del ratolí, lliscar al mòbil o fletxes ↑ ↓) fa girar la roda 180°;
+   mentre gira, els fotogrames que arriben al davant ja són del projecte següent.
+   Hi ha una indicació subtil de scroll que desapareix quan l'usuari ja ho ha fet un cop.
+   A · Gir: comptador 02 / 05 al costat i una icona de ratolí petita a baix.
+   B · Índex: llista de tots els projectes a l'esquerra (el que es veu, marcat) i una línia que baixa.
+   C · Fitxa: fitxa del projecte a baix a l'esquerra, barra de segments (un per projecte) que s'omple, i text "Fes scroll". */
+const hsMode="a";   /* versió escollida: Gir */
+let hsDone=(()=>{ try{ return sessionStorage.getItem("bva-hs-done")==="1"; }catch(e){ return false; } })();
+const HS_TXT={scroll:{ca:"Scroll",es:"Scroll",en:"Scroll"},swipe:{ca:"Llisca",es:"Desliza",en:"Swipe"},
+  hint:{ca:"Fes scroll per canviar de projecte",es:"Haz scroll para cambiar de proyecto",en:"Scroll to change project"},
+  hintM:{ca:"Llisca per canviar de projecte",es:"Desliza para cambiar de proyecto",en:"Swipe to change project"},
+  dir:{ca:"Direcció",es:"Dirección",en:"Director"},cam:{ca:"Càmera",es:"Cámara",en:"Camera"}};
+const hsT=k=>HS_TXT[k][lang]||HS_TXT[k].ca;
+function hsMouse(){ return `<span class="hs-mouse" aria-hidden="true"><i></i></span>`; }
+function hsHTML(){
+  const P=RINGP(), N=P.length, cur=PA.proj||0, p=P[cur]; if(!p) return "";
+  const word=MOB?hsT("swipe"):hsT("scroll");
+  if(hsMode==="b") return `<nav class="hs-rail mono">${P.map((q,i)=>`<button data-p="${i}" class="${i===cur?"on":""}"><span class="n">${pad(i+1)}</span><span class="t">${q.title}</span><span class="y muted">${q.year}</span></button>`).join("")}
+      <span class="hs-line"><i></i></span><span class="hs-word muted hs-hint">${word}</span></nav>`;
+  if(hsMode==="c") return `<div class="hs-card mono"><span class="muted">${pad(cur+1)} / ${pad(N)}</span><b class="hs-fl">${p.title}</b>
+        <span class="hs-fl">${p.year} · ${t("type."+p.type)}${p.place?" · "+p.place:""}</span>
+        <span class="hs-fl"><span class="muted">${hsT("dir")}</span> ${p.director||"—"}</span>
+        <span class="hs-fl"><span class="muted">${hsT("cam")}</span> ${p.camera||"—"}</span></div>
+      <div class="hs-segs">${P.map((q,i)=>`<button data-p="${i}" class="${i<cur?"done":i===cur?"on":""}" aria-label="${q.title}"><i></i></button>`).join("")}</div>
+      <span class="hs-txt mono muted hs-hint"><span class="hs-arr">↓</span> ${MOB?hsT("hintM"):hsT("hint")}</span>`;
+  return `<div class="hs-count mono"><span class="hs-cur">${pad(cur+1)}</span><span class="hs-bar"><i style="--q:${((cur+1)/N).toFixed(3)}"></i></span><span class="muted">${pad(N)}</span></div>
+      <span class="hs-scroll mono muted hs-hint">${hsMouse()}${word}</span>`;
+}
+function hsRender(anim){
+  const box=$("#hs"); if(!box) return;
+  box.dataset.hs=hsMode; box.classList.toggle("done",hsDone); box.innerHTML=hsHTML();
+  if(anim&&hsMode==="c") $$(".hs-fl",box).forEach((el,k)=>{ el.style.setProperty("--d",(k*.06)+"s"); el.classList.add("in"); });
+  if(anim&&hsMode==="a"){ const c=$(".hs-cur",box); c&&scramble(c,c.textContent,300); }
+  hsTimer();
+}
+function hsTimer(){ const on=$("#hs .hs-segs button.on i"); if(!on) return;   /* el segment actiu s'omple fins al pròxim canvi automàtic */
+  on.style.transition="none"; on.style.width="0"; void on.offsetWidth;
+  on.style.transition=`width ${RING_SECS+1.5}s linear`; on.style.width="100%"; }
+function hsUsed(){ if(hsDone) return; hsDone=true; try{ sessionStorage.setItem("bva-hs-done","1"); }catch(e){} $("#hs")&&$("#hs").classList.add("done"); }
+/* mitja volta cap al projecte següent (dir=1) o anterior (dir=-1) */
+/* les imatges del projecte següent es descarreguen i descodifiquen ABANS de girar, perquè el gir no s'encalli */
+const HS_PRE=new Map();
+function preProj(i){ const N=RINGP().length; if(!N) return Promise.resolve();
+  return Promise.all([...new Set(projItems(modn(i,N)).map(x=>ringSrc(x.po)))].map(u=>{
+    if(!HS_PRE.has(u)){ const im=new Image(); im.src=u; HS_PRE.set(u,(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>im)); }
+    return HS_PRE.get(u); })); }
+const preAround=()=>{ const go=()=>{ preProj((PA.proj||0)+1); preProj((PA.proj||0)-1); }; (window.requestIdleCallback||setTimeout)(go,{timeout:1500}); };
+function goProj(dir,user,target){
+  const N=RINGP().length; if(N<2||PA.turn||PA.pend||PA.swapping||PA.intro||introRunning||!PA.n) return false;
+  if(user) hsUsed();
+  const to=target!=null?target:modn((PA.proj||0)+dir,N);
+  PA.pend=true; PA.spin=null; PA.drag=false;
+  /* els vídeos es treuen abans de començar a girar (treure'ls a mig gir provoca salts) */
+  (PA.els||$$("#paRing .fr")).forEach(el=>vidOn(el,false));
+  const start=()=>{ if(!PA.pend) return; PA.pend=false;
+    const a0=PA.angle, a1=Math.round((PA.angle-180*(dir>0?1:-1))/PA.step)*PA.step;
+    const fNew=modn(Math.round(-a1/PA.step),PA.n);
+    PA.turn={a0,a1,t0:performance.now(),dur:1500,fast:true};
+    $("#paRing").classList.add("turning");
+    swapProj(to,fNew); hsRender(true);
+    /* el títol canvia amb l'efecte de lletres just quan comença el gir, no quan acaba */
+    const ti=RINGP()[to].title, a=$("#paTitle"); PA.titleNow=ti; scramble(a,ti,620); };
+  Promise.race([preProj(to),new Promise(r=>setTimeout(r,350))]).then(()=>requestAnimationFrame(start));
+  return true;
+}
+function hsInput(dir){ if(view!=="inici"||$("#menu").classList.contains("on")||$("#lb").classList.contains("on")) return;
+  if(performance.now()<(PA.lockT||0)) return;
+  if(goProj(dir,true)) PA.lockT=performance.now()+1500+380; }
+let hsAcc=0, hsAccT=0;
+$("#v-inici").addEventListener("wheel",e=>{
+  if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey) return;
+  e.preventDefault(); const now=performance.now();
+  if(now<(PA.lockT||0)){ hsAcc=0; return; }
+  if(now-hsAccT>250) hsAcc=0; hsAccT=now; hsAcc+=e.deltaY;
+  if(Math.abs(hsAcc)>=30){ hsInput(hsAcc>0?1:-1); hsAcc=0; }
+},{passive:false});
+let hsTy=null, hsTx=0;
+$("#v-inici").addEventListener("touchstart",e=>{ hsTy=e.touches[0].clientY; hsTx=e.touches[0].clientX; },{passive:true});
+$("#v-inici").addEventListener("touchend",e=>{ if(hsTy==null) return; const t=e.changedTouches[0], dy=hsTy-t.clientY, dx=hsTx-t.clientX; hsTy=null;
+  if(Math.abs(dy)>45&&Math.abs(dy)>Math.abs(dx)*1.2) hsInput(dy>0?1:-1); },{passive:true});
+document.addEventListener("keydown",e=>{ if(view!=="inici"||introRunning) return;
+  if(["ArrowDown","PageDown"," "].includes(e.key)){ e.preventDefault(); hsInput(1); }
+  if(["ArrowUp","PageUp"].includes(e.key)){ e.preventDefault(); hsInput(-1); } });
+document.addEventListener("click",e=>{
+  const b=e.target.closest("#hs [data-p]"); if(!b) return; e.stopPropagation();
+  const i=+b.dataset.p, cur=PA.proj||0, N=RINGP().length; if(i===cur) return;
+  const fw=modn(i-cur,N), dir=fw<=N/2?1:-1;
+  if(performance.now()<(PA.lockT||0)) return;
+  if(goProj(dir,true,i)) PA.lockT=performance.now()+1500+380;
+},true);
+
 /* ---- ENTRADA DE LA CINTA (3 propostes) ----
    1 Bobinat: tots els fotogrames apilats davant i es despleguen al voltant de l'anell, com una bobina que es desenrotlla.
    2 Enfilat: la pel·lícula arriba recta, com una tira, i es corba fotograma a fotograma fins a tancar l'anell.
@@ -2228,7 +2460,7 @@ function renderA(){
   PA.items=it; PA.n=it.length; PA.step=360/PA.n; PA.front=-1; PA.hov=-1; PA.shown=-1; PA.els=null; PA.vidDirty=true;
   const ring=$("#paRing");
   ring.innerHTML=it.map((x,i)=>frHTML(x,i).replace('class="fr"',`class="fr" style="--i:${i}"`)).join("");
-  sizeA();
+  sizeA(); hsRender(); setTimeout(preAround,2500);
 }
 function sizeA(){
   const st=$("#wCinta"), h=st.clientHeight||600;
@@ -2262,10 +2494,10 @@ function centerTitle(){ if($("#wCinta").classList.contains("flat")) return;
   $$("#paRing .fr").forEach(el=>{ const r=el.getBoundingClientRect(); sx+=r.left+r.width/2; sy+=r.top+r.height/2; k++; });
   if(k) pc.style.transform=`translate3d(${(sx/k-bx).toFixed(1)}px,${(sy/k-by).toFixed(1)}px,0)`; }
 PA.hov=-1; PA.shown=-1;
-const FAST=()=>PA.drag||PA.intro||(PA.spin&&PA.spin.fast)||Math.abs(PA.vel)>.5;
+const FAST=()=>PA.drag||PA.intro||PA.pend||(PA.spin&&PA.spin.fast)||(PA.turn&&PA.turn.fast)||Math.abs(PA.vel)>.5;
 function showA(i){                      /* títol central = fotograma de davant, o el que tens sota el cursor */
   if(i===PA.shown||i<0) return; PA.shown=i; const x=PA.items[i], a=$("#paTitle"); a.href="#treballs";
-  if(FAST()){ clearInterval(a._scr); a._scr=0; a.textContent=x.p.title; PA.titleNow=x.p.title; $("#paIdx").textContent=`${pad(i+1)}/${pad(PA.n)} · ${x.lab}`; PA.textDirty=true; return; }
+  if(FAST()){ if(!PA.turn&&!PA.pend){ clearInterval(a._scr); a._scr=0; a.textContent=x.p.title; PA.titleNow=x.p.title; }   /* durant la mitja volta el títol ja l'anima goProj */ $("#paIdx").textContent=`${pad(i+1)}/${pad(PA.n)} · ${x.lab}`; PA.textDirty=true; return; }
   PA.textDirty=false;
   /* dins del mateix projecte (passant el cursor d'un loop a l'altre) el text canvia sense animació;
      l'efecte de lletres només es fa quan canvia el projecte (cada 7 s a la roda) */
@@ -2295,7 +2527,12 @@ function paGuard(){
 function stepA(){
   if(!PA.n) return; paGuard();
   if(introRunning){ $("#paRing").style.transform="rotateY(0deg)"; return; }   /* quieta mentre la intro hi aterra */
-  if(PA.spin){                                   /* després de l'aterratge: gira molt ràpid, frena, s'atura 1 s i continua lent */
+  if(PA.turn){                                   /* mitja volta en fer scroll */
+    const T=PA.turn, q=Math.min(1,(performance.now()-T.t0)/T.dur), e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;
+    PA.angle=T.a0+(T.a1-T.a0)*e; PA.vel=0; T.fast=q<.92;
+    if(q>=1){ PA.turn=null; $("#paRing").classList.remove("turning"); preAround(); PA.vel=-.02; PA.swapT=performance.now(); PA.shown=-1; PA.vidDirty=true; showA(PA.front); }
+  }
+  else if(PA.spin){                                   /* després de l'aterratge: gira molt ràpid, frena, s'atura 1 s i continua lent */
     const S=PA.spin, el=(performance.now()-S.t0)/1000;
     if(el<1.3){ const v=-9*Math.max(0,Math.min(1,el/.35)); PA.angle+=v; S.fast=true; }
     else if(el<2.1){ if(S.a0==null){ S.a0=PA.angle; S.a1=Math.round((PA.angle-144)/PA.step)*PA.step; }
@@ -2307,7 +2544,7 @@ function stepA(){
   else if(PA.intro){ PA.vel=PA.introVel*=.965; PA.angle+=PA.vel; }
   else if(!PA.drag){ PA.vel+=((PA.hov>=0?-.012:-.08)-PA.vel)*.03; PA.angle+=PA.vel; }   /* sota el cursor la cinta gairebé s'atura */
   PA.vel=Math.max(-7,Math.min(7,PA.vel));
-  if(!PA.spin&&!PA.intro&&!PA.drag&&!PA.swapping&&PA.hov<0&&performance.now()-PA.swapT>RING_SECS*1000) swapProj();
+  if(!PA.spin&&!PA.intro&&!PA.drag&&!PA.swapping&&PA.hov<0&&performance.now()-PA.swapT>RING_SECS*1000&&!PA.turn&&!PA.pend){ if(!goProj(1,false)) PA.swapT=performance.now(); }
   if(PA.drag||PA.hov>=0||PA.spin||PA.intro) PA.swapT=Math.max(PA.swapT,performance.now()-RING_SECS*1000+2500);
   $("#paRing").style.transform=`rotateY(${PA.angle.toFixed(2)}deg)`;
   const f=modn(Math.round(-PA.angle/PA.step),PA.n), fast=FAST();
@@ -2324,7 +2561,7 @@ function stepA(){
   if(!fast&&PA.textDirty){ PA.shown=-1; showA(PA.hov>=0?PA.hov:PA.front); }
   if(wFrame%2===0) $("#paTc").textContent=tcAt(Math.floor(wFrame/2.5));
 }
-const dA=dragger($("#wCinta"),dx=>{ PA.spin=null; PA.drag=true; PA.angle+=dx*.18; PA.vel=dx*.18; },()=>{ PA.drag=false; });
+const dA=dragger($("#wCinta"),dx=>{ if(PA.turn) return; PA.spin=null; PA.drag=true; PA.angle+=dx*.18; PA.vel=dx*.18; },()=>{ PA.drag=false; });
 $("#wCinta").addEventListener("wheel",e=>{ if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey){ e.preventDefault(); PA.vel-=(e.deltaX||e.deltaY)*.01; } },{passive:false});
 $("#paRing").addEventListener("click",e=>{ const f=e.target.closest(".fr"); if(f) location.hash="treballs"; });
 $("#paRing").addEventListener("pointerover",e=>{ const f=e.target.closest(".fr"); if(!f||FAST()) return; const i=+f.dataset.i; if(i===PA.hov) return;
@@ -2506,6 +2743,56 @@ applyTf();
    En totes, clicar una pestanya l'amplia a pantalla completa i obre el treball. */
 const wkMode="a";
 /* capçalera de Treballs escollida: Columna (títol i filtres a l'esquerra) */
+
+/* ============ TREBALLS · GRID (3 propostes; la cinta es manté) ============
+   Commutador "Cinta / Grid" a la capçalera. Amb Grid, selector temporal a dalt:
+   A · Galeria: el primer projecte gran i la resta en dues columnes; el loop es reprodueix en passar-hi per sobre.
+   B · Mosaic: graella asimètrica i desplaçada, amb el títol gran que sobresurt de la imatge.
+   C · Fulls de contacte: una fila per projecte amb la fitxa a l'esquerra i els seus fotogrames a la dreta. */
+let wView=(()=>{ try{ return localStorage.getItem("bva-wv")||"cinta"; }catch(e){ return "cinta"; } })();
+const gMode="c";   /* versió escollida: Fulls de contacte */
+const PG={io:null,tm:new Map()};
+const pgCover=p=>p.cover||p.stills[0];
+const pgVid=p=>p.stripVideos.length?p.stripVideos[0][0]:null;
+const pgMeta=p=>`${p.year} · ${t("type."+p.type)}`;
+function pgMedia(p,big){ const v=pgVid(p);
+  return `<div class="pg-pic"><img src="${pgCover(p)}" alt="${p.title}" loading="lazy" draggable="false">${v?`<video muted loop playsinline preload="none" data-src="${vsrc(v)}"></video>`:""}</div>`; }
+function pgCard(p,i,N){
+  const n=`<span class="pg-n">${pad(i+1)} / ${pad(N)}</span>`;
+  if(gMode==="c"){
+    const fr=[`<div class="pg-th v">${pgMedia(p)}</div>`];   /* primer: el loop (o la imatge principal) en gran; després 4 fotogrames */
+    [...new Set(p.stills)].filter(s=>s!==pgCover(p)).slice(0,4).forEach(s=>fr.push(`<div class="pg-th"><img src="${s}" alt="" loading="lazy" draggable="false"></div>`));
+    return `<a class="pg-it" href="#projecte/${p.id}" data-id="${p.id}"><div class="pg-info mono">${n}<b class="pg-t">${p.title}</b><span>${pgMeta(p)}</span>
+        ${p.director?`<span class="muted">${({ca:"Direcció",es:"Dirección",en:"Director"})[lang]} · ${p.director}</span>`:""}<span class="pg-go">${({ca:"Veure projecte",es:"Ver proyecto",en:"View project"})[lang]} →</span></div>
+      <div class="pg-strip">${fr.join("")}</div></a>`; }
+  return `<a class="pg-it" href="#projecte/${p.id}" data-id="${p.id}">${pgMedia(p)}<div class="pg-cap mono">${n}<b class="pg-t">${p.title}</b><span class="pg-m">${pgMeta(p)}</span></div></a>`;
+}
+function renderPg(){
+  const box=$("#pg"); if(!box) return;
+  const ps=PROJECTS.filter(matchP), N=ps.length;
+  box.dataset.g=gMode; box.innerHTML=ps.map((p,i)=>pgCard(p,i,N)).join("");
+  if(PG.io) PG.io.disconnect();
+  const sc=$('[data-view="treballs"]');
+  PG.io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); if(MOB) pgPlay(e.target,true); } else if(MOB) pgPlay(e.target,false); }),{root:sc,threshold:MOB?.55:.12});
+  $$(".pg-it",box).forEach((el,k)=>{ el.style.setProperty("--d",(k%3*.08)+"s"); PG.io.observe(el);
+    const tt=$(".pg-t",el);
+    el.addEventListener("pointerenter",()=>{ if(MOB) return; pgPlay(el,true); if(tt&&gMode!=="c") scramble(tt,tt.textContent,380); });
+    el.addEventListener("pointerleave",()=>{ if(!MOB) pgPlay(el,false); }); });
+}
+/* en passar-hi per sobre: el loop es reprodueix; si el projecte no té vídeo, passen els fotogrames */
+function pgPlay(el,on){
+  const v=$(".pg-pic video",el), img=$(".pg-pic img",el), p=PROJECTS.find(q=>q.id===el.dataset.id);
+  if(v){ if(on){ if(!v.src) v.src=v.dataset.src; v.play().then(()=>v.classList.add("on")).catch(()=>{}); } else { v.pause(); v.classList.remove("on"); } return; }
+  if(!img||!p) return;
+  clearInterval(PG.tm.get(el)); PG.tm.delete(el);
+  if(on){ let k=0; const st=[...new Set(p.stills)]; PG.tm.set(el,setInterval(()=>{ k=(k+1)%st.length; img.src=st[k]; },650)); }
+  else img.src=pgCover(p);
+}
+function setWView(v){ wView=v; try{ localStorage.setItem("bva-wv",v); }catch(e){} renderWk(); }
+document.addEventListener("click",e=>{
+  const a=e.target.closest("#wv button"); if(a){ setWView(a.dataset.wv); return; }
+});
+
 const whMode="b"; $('[data-view="treballs"]').dataset.wh=whMode;
 const TB={tabs:[],els:[],y:0,ty:0,cur:0,tc:0,raf:0,closed:new Set(),hov:-1,drag:null};
 function tbHTML(e,i){ return `<div class="tb" data-i="${i}" data-id="${e.p.id}"><div class="tb-bar"><span class="tb-t">${e.p.title}</span><span class="tb-n">${t("sheet.loop").toUpperCase()} ${pad(e.k+1)}</span></div>
@@ -2515,6 +2802,11 @@ function tbPill(){ const n=TB.tabs.length-TB.closed.size, pl=$("#tbPill"); if(!p
   pl.textContent=n?`${t("tb.close")} ${n} ${n===1?t("tb.tab"):t("tb.tabs")}`:t("tb.reopen"); }
 function renderWk(){
   cancelAnimationFrame(TB.raf); cancelAnimationFrame(PV.raf); PV.raf=0;
+  document.body.classList.toggle("wv-grid",wView==="grid");
+  $$("#wv button").forEach(b=>b.classList.toggle("on",b.dataset.wv===wView));
+  $("#wvLbl").textContent=({ca:"Vista",es:"Vista",en:"View"})[lang]||"Vista";
+  if(wView==="grid"){ $("#wk").hidden=true; $("#pg").hidden=false; renderPg(); return; }
+  $("#wk").hidden=false; $("#pg").hidden=true;
   if(cvMode!=="t"){ renderPv(); return; }
   const box=$("#wk"); box.dataset.wk=wkMode;
   TB.tabs=ENTRIES.filter(e=>matchP(e.p)); TB.closed=new Set(); TB.y=TB.ty=0; TB.cur=TB.tc=0; TB.hov=-1;
@@ -2795,7 +3087,7 @@ function route(){
   view=$(`.view[data-view="${v}"]`)?v:"inici";
   if(view==="projecte") renderProject(arg);
   $$(".view").forEach(el=>el.classList.toggle("on",el.dataset.view===view));
-  document.body.classList.toggle("v-inici",view==="inici"); document.body.classList.toggle("v-projecte",view==="projecte");
+  document.body.classList.toggle("v-inici",view==="inici"); document.body.classList.toggle("v-projecte",view==="projecte"); document.body.classList.toggle("v-treballs",view==="treballs");
   $$(".nav a").forEach(a=>a.classList.toggle("cur",a.hash.slice(1)===view||(view==="projecte"&&a.hash==="#treballs")));
   if(prev==="projecte"&&view!=="projecte") $$("#project video").forEach(v=>v.pause());
   if(view==="inici"){ const fresh=prev&&prev!=="inici"&&!introRunning; if(fresh&&!reduce) $("#wCinta").classList.add("cin-run");
