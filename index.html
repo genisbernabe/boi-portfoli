@@ -2291,8 +2291,10 @@ function projItems(pi){
   return Array.from({length:RING_N},(_,i)=>mix[i%mix.length]);
 }
 function workItems(){ return RINGP().length?projItems(PA.proj||0):[]; }
-const ringSrc=u=>"img/ring/"+u.split("/").pop();   /* còpies de 900 px per a la roda: es descodifiquen molt més de pressa i no fan dents en girar */
-const frHTML=(it,i,extra="")=>`<div class="fr${extra}" data-i="${i}" data-id="${it.p.id}"${it.v?` data-v="${it.v}"`:""}><div class="pic"><img src="${ringSrc(it.po)}" alt="" decoding="async" draggable="false"></div><span class="edge"><span>BVA 500T ▸ ${pad(i+1)}</span><span>${pad((i*7)%36)}A ◂</span></span></div>`;
+const ringSrc=u=>"img/ring/"+u.split("/").pop();
+/* si la còpia petita no hi és (p. ex. la carpeta img/ring no s'ha pujat), es fa servir la imatge original */
+function ringErr(im){ const f=im.dataset.full; if(f&&!im.src.endsWith(f)) im.src=f; }   /* còpies de 900 px per a la roda: es descodifiquen molt més de pressa i no fan dents en girar */
+const frHTML=(it,i,extra="")=>`<div class="fr${extra}" data-i="${i}" data-id="${it.p.id}"${it.v?` data-v="${it.v}"`:""}><div class="pic"><img src="${ringSrc(it.po)}" data-full="${it.po}" onerror="ringErr(this)" alt="" decoding="async" draggable="false"></div><span class="edge"><span>BVA 500T ▸ ${pad(i+1)}</span><span>${pad((i*7)%36)}A ◂</span></span></div>`;
 function vidOn(el,on){
   if(!el) return; const pic=$(".pic",el); let v=$("video",pic);
   if(on&&el.dataset.v&&!v){ v=document.createElement("video"); v.muted=true; v.loop=true; v.playsInline=true; v.setAttribute("playsinline","");
@@ -2318,7 +2320,7 @@ function swapProj(to,fAt){
   /* l'element i rep l'ítem que li toca segons la seva distància al de davant, perquè el de davant sigui el loop 1 */
   frs.forEach((el,i)=>{ const d=Math.min(modn(i-f,n),modn(f-i,n)), x=it[modn(i-f,n)];
     setTimeout(()=>{ el.classList.add("swap");
-      setTimeout(()=>{ vidOn(el,false); const im=$(".pic img",el); im.src=ringSrc(x.po); el.dataset.id=x.p.id; if(x.v) el.dataset.v=x.v; else delete el.dataset.v;
+      setTimeout(()=>{ vidOn(el,false); const im=$(".pic img",el); im.dataset.full=x.po; im.src=ringSrc(x.po); el.dataset.id=x.p.id; if(x.v) el.dataset.v=x.v; else delete el.dataset.v;
         const show=()=>el.classList.remove("swap"); if(im.complete) setTimeout(show,30); else { im.onload=show; setTimeout(show,700); } },330);
     },d*70); });
   PA.items=frs.map((_,i)=>it[modn(i-f,n)]); PA.proj=nx;
